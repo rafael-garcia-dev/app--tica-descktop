@@ -1,0 +1,25 @@
+.
+├── index.html
+├── package.json
+├── postcss.config.js
+├── README.md
+├── src
+│   ├── App.jsx
+│   ├── components
+│   │   ├── ConfirmDialog.jsx
+│   │   ├── Header.jsx
+│   │   ├── Loading.jsx
+│   │   └── PrescriptionGrid.jsx
+│   ├── index.css
+│   ├── lib
+│   │   ├── db.js
+│   │   └── utils.js
+│   ├── main.jsx
+│   └── pages
+│       ├── AtendimentoForm.jsx
+│       ├── ClientDetail.jsx
+│       ├── ClientForm.jsx
+│       └── ClientList.jsx
+├── tailwind.config.js
+├── vercel.json
+└── vite.config.js
