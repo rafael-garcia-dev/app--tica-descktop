@@ -4,7 +4,9 @@ let dbInstance = null;
 
 export async function getDb() {
   if (!dbInstance) {
-    dbInstance = await Database.load('sqlite:otica_local.db');
+    const dbPath = 'sqlite:C:\\CrisOtica\\otica_local.db';
+    
+    dbInstance = await Database.load(dbPath);
     
     await dbInstance.execute(`
       CREATE TABLE IF NOT EXISTS clients (
@@ -42,4 +44,27 @@ export async function getClientById(id) {
   const db = await getDb();
   const res = await db.select('SELECT * FROM clients WHERE id = ?', [id]);
   return res[0] || null;
+}
+
+export async function addClient(client) {
+  const db = await getDb();
+  const result = await db.execute(
+    'INSERT INTO clients (nome, telefone, cpf, email, data_nascimento) VALUES (?, ?, ?, ?, ?)',
+    [client.nome, client.telefone, client.cpf, client.email, client.data_nascimento]
+  );
+  return result;
+}
+
+export async function getAtendimentosByClient(clientId) {
+  const db = await getDb();
+  return await db.select('SELECT * FROM atendimentos WHERE client_id = ? ORDER BY id DESC', [clientId]);
+}
+
+export async function addAtendimento(atendimento) {
+  const db = await getDb();
+  const result = await db.execute(
+    'INSERT INTO atendimentos (client_id, numero_atendimento, data_atendimento, longe, perto, observacoes) VALUES (?, ?, ?, ?, ?, ?)',
+    [atendimento.client_id, atendimento.numero_atendimento, atendimento.data_atendimento, atendimento.longe, atendimento.perto, atendimento.observacoes]
+  );
+  return result;
 }
