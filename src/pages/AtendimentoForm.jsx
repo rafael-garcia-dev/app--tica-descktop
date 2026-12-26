@@ -100,7 +100,7 @@ export default function AtendimentoForm() {
 
   return (
     <div className="max-w-3xl">
-      <Link to={`/clientes/${id}`} className="text-sm text-gray-500 hover:text-brand-red mb-4 inline-block">
+      <Link to={`/clientes/${id}`} className="text-sm text-gray-500 hover:text-brand-primary mb-4 inline-block">
         ‹ Voltar para o cliente
       </Link>
       <h1 className="text-xl font-bold text-gray-900 mb-5">
@@ -164,7 +164,7 @@ export default function AtendimentoForm() {
           <button
             type="submit"
             disabled={salvando}
-            className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-brand-red hover:bg-brand-redDark text-white transition-colors disabled:opacity-60"
+            className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-brand-primary hover:bg-brand-primaryDark text-white transition-colors disabled:opacity-60"
           >
             {salvando ? 'Salvando...' : 'Salvar atendimento'}
           </button>

@@ -26,7 +26,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="text-center text-xs text-gray-400 py-4">
-        CrisÓtica · Desenvolvido por <span className="font-medium text-gray-500">Rafael Garcia</span>
+        Desenvolvido por <span className="font-medium text-gray-500">Rafael Garcia</span>
       </footer>
     </div>
   )

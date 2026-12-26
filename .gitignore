@@ -4,3 +4,5 @@ src-tauri/target
 *.db
 *.db-journal
 .env
+*.db-wal
+*.db-shm

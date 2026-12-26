@@ -43,7 +43,7 @@ export default function ClientList() {
         <h1 className="text-xl font-bold text-gray-900">Clientes</h1>
         <Link
           to="/clientes/novo"
-          className="sm:hidden inline-flex justify-center items-center gap-1.5 bg-brand-red hover:bg-brand-redDark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          className="sm:hidden inline-flex justify-center items-center gap-1.5 bg-brand-primary hover:bg-brand-primaryDark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
         >
           + Novo cliente
         </Link>
@@ -54,7 +54,7 @@ export default function ClientList() {
         placeholder="Buscar por nome, CPF ou telefone..."
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
-        className="w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 mb-5 shadow-sm focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-colors"
+        className="w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 mb-5 shadow-sm focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors"
       />
 
       {loading && <Loading label="Carregando clientes..." />}
@@ -79,7 +79,7 @@ export default function ClientList() {
           <Link
             key={c.id}
             to={`/clientes/${c.id}`}
-            className="bg-white border border-gray-100 hover:border-brand-red rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between"
+            className="bg-white border border-gray-100 hover:border-brand-primary rounded-xl px-4 py-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-semibold text-gray-900">{c.nome}</p>
@@ -89,7 +89,7 @@ export default function ClientList() {
                 {c.cpf && ` · CPF ${c.cpf}`}
               </p>
             </div>
-            <span className="text-brand-red text-lg">›</span>
+            <span className="text-brand-primary text-lg">›</span>
           </Link>
         ))}
       </div>

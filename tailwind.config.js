@@ -5,13 +5,13 @@ export default {
     extend: {
       colors: {
         brand: {
-          red: '#D2232A',
-          redDark: '#A81B21',
-          redLight: '#F8E5E6',
+          primary: '#334155',
+          primaryDark: '#1E293B',
+          primaryLight: '#E2E8F0',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['system-ui', 'sans-serif'],
       },
     },
   },
