@@ -73,7 +73,7 @@ export default function ClientDetail() {
 
   return (
     <div>
-      <Link to="/" className="text-sm text-gray-500 hover:text-brand-red mb-4 inline-block">
+      <Link to="/" className="text-sm text-gray-500 hover:text-brand-primary mb-4 inline-block">
         ‹ Todos os clientes
       </Link>
 
@@ -89,7 +89,7 @@ export default function ClientDetail() {
           <div className="flex gap-2 shrink-0">
             <Link
               to={`/clientes/${id}/editar`}
-              className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-brand-red hover:text-brand-red transition-colors"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-brand-primary hover:text-brand-primary transition-colors"
             >
               Editar
             </Link>
@@ -112,7 +112,7 @@ export default function ClientDetail() {
                   href={whatsappLink(client.telefone)}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-brand-red hover:underline"
+                  className="text-brand-primary hover:underline"
                 >
                   {client.telefone}
                 </a>
@@ -128,7 +128,7 @@ export default function ClientDetail() {
         <h2 className="font-bold text-gray-900">Atendimentos</h2>
         <Link
           to={`/clientes/${id}/atendimentos/novo`}
-          className="text-sm font-semibold text-white bg-brand-red hover:bg-brand-redDark px-4 py-2 rounded-lg transition-colors"
+          className="text-sm font-semibold text-white bg-brand-primary hover:bg-brand-primaryDark px-4 py-2 rounded-lg transition-colors"
         >
           + Novo atendimento
         </Link>
@@ -149,7 +149,7 @@ export default function ClientDetail() {
             <Link to={`/clientes/${id}/atendimentos/${a.id}`} className="flex-1">
               <p className="font-semibold text-gray-900 text-sm">
                 {a.numero_atendimento != null && (
-                  <span className="text-brand-red">Nº {a.numero_atendimento} · </span>
+                  <span className="text-brand-primary">Nº {a.numero_atendimento} · </span>
                 )}
                 {formatDateBR(a.data_atendimento)}
               </p>
@@ -160,7 +160,7 @@ export default function ClientDetail() {
             <div className="flex gap-2 shrink-0">
               <Link
                 to={`/clientes/${id}/atendimentos/${a.id}`}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-brand-red hover:text-brand-red transition-colors"
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-brand-primary hover:text-brand-primary transition-colors"
               >
                 Ver / editar
               </Link>

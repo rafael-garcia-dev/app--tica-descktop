@@ -18,8 +18,8 @@ export default function PrescriptionGrid({ title, value, onChange }) {
 
   return (
     <div className="border border-gray-200 rounded-xl overflow-hidden">
-      <div className="bg-brand-redLight px-4 py-2 border-b border-gray-200">
-        <h4 className="font-semibold text-brand-redDark text-sm">{title}</h4>
+      <div className="bg-brand-primaryLight px-4 py-2 border-b border-gray-200">
+        <h4 className="font-semibold text-brand-primaryDark text-sm">{title}</h4>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm min-w-[420px]">
@@ -45,7 +45,7 @@ export default function PrescriptionGrid({ title, value, onChange }) {
                       type="text"
                       value={value[olho]?.[c.key] ?? ''}
                       onChange={(e) => handleChange(olho, c.key, e.target.value)}
-                      className="w-full text-center border border-gray-200 rounded-md px-1 py-1.5 focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-colors"
+                      className="w-full text-center border border-gray-200 rounded-md px-1 py-1.5 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors"
                     />
                   </td>
                 ))}

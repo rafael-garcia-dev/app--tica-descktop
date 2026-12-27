@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.jsx'
+import glassesIcon from '../assets/oculos.png'
+import { brand } from '../config/brand.js'
 
 export default function Login() {
   const { user, signIn } = useAuth()
@@ -34,9 +36,9 @@ export default function Login() {
         className="bg-white border border-gray-100 rounded-xl shadow-sm p-6 w-full max-w-sm"
       >
         <div className="flex items-center gap-2 justify-center mb-6">
-          <span className="text-2xl">👓</span>
+          <img src={glassesIcon} alt="" className="h-8 w-8" width="32" height="32" />
           <span className="font-extrabold text-lg text-gray-900">
-            Cris<span className="text-brand-red">Ótica</span>
+            {brand.storeName}
           </span>
         </div>
 
@@ -72,7 +74,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={entrando}
-          className="w-full py-2.5 text-sm font-semibold rounded-lg bg-brand-red hover:bg-brand-redDark text-white transition-colors disabled:opacity-60"
+          className="w-full py-2.5 text-sm font-semibold rounded-lg bg-brand-primary hover:bg-brand-primaryDark text-white transition-colors disabled:opacity-60"
         >
           {entrando ? 'Entrando...' : 'Entrar'}
         </button>

@@ -1,38 +1,45 @@
 import Database from '@tauri-apps/plugin-sql';
 
-let dbInstance = null;
+let dbPromise;
 
-export async function getDb() {
-  if (!dbInstance) {
-    const dbPath = 'sqlite:C:\\CrisOtica\\otica_local.db';
-    
-    dbInstance = await Database.load(dbPath);
-    
-    await dbInstance.execute(`
-      CREATE TABLE IF NOT EXISTS clients (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT NOT NULL,
-        telefone TEXT,
-        cpf TEXT,
-        email TEXT,
-        data_nascimento TEXT,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-      );
-
-      CREATE TABLE IF NOT EXISTS atendimentos (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        client_id INTEGER,
-        numero_atendimento INTEGER,
-        data_atendimento TEXT,
-        longe TEXT,
-        perto TEXT,
-        observacoes TEXT,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
-      );
-    `);
+export function getDb() {
+  if (!dbPromise) {
+    dbPromise = openDb().catch((error) => {
+      dbPromise = undefined;
+      throw error;
+    });
   }
-  return dbInstance;
+
+  return dbPromise;
+}
+
+async function openDb() {
+  const database = await Database.load('sqlite:otica_local.db');
+
+  await database.execute(`
+    CREATE TABLE IF NOT EXISTS clients (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome TEXT NOT NULL,
+      telefone TEXT,
+      cpf TEXT,
+      email TEXT,
+      data_nascimento TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS atendimentos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      client_id INTEGER,
+      numero_atendimento INTEGER,
+      data_atendimento TEXT,
+      longe TEXT,
+      perto TEXT,
+      observacoes TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
+    );
+  `);
+  return database;
 }
 
 export async function getClients() {

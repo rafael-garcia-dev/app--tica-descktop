@@ -1,37 +1,36 @@
-# CrisOtica Desktop · Sistema de Gestão para Óticas
+# Ótica Desktop
 
-Aplicativo desktop nativo de alta performance para gerenciamento completo de clientes e histórico de receitas oftalmológicas, desenvolvido com arquitetura moderna e focado em privacidade operacional 100% offline.
+Aplicativo desktop para cadastro de clientes e acompanhamento do histórico de receitas e atendimentos em óticas. Desenvolvido por **Rafael Garcia**. A primeira implantação foi vendida e está em uso em uma ótica.
 
----
+## O que o aplicativo faz
 
-## Sobre o Projeto
+- Cadastra e busca clientes por nome, CPF ou telefone.
+- Registra atendimentos e dados da receita de longe e de perto.
+- Consulta, edita e exclui registros pela interface local.
 
-O CrisOtica Desktop foi concebido para eliminar a dependência de infraestruturas em nuvem e mensalidades de servidores externos em pequenos estabelecimentos comerciais. Rodando diretamente na máquina local do cliente, o sistema oferece carregamento instantâneo, persistência segura de dados e uma interface limpa e responsiva.
+O aplicativo usa React, Vite e Tailwind CSS na interface, Tauri 2 no desktop e SQLite no computador da loja. Os fluxos de cadastro e consulta funcionam localmente.
 
-Este projeto serve como template comercial reutilizável e demonstra domínio avançado na integração de ecossistemas web modernos com o backend de alta performance através do ecossistema Tauri.
+## Desenvolvimento
 
----
+Instale Node.js, Rust e os [pré-requisitos do Tauri](https://v2.tauri.app/start/prerequisites/) para o seu sistema. O projeto declara Rust 1.90 como mínimo.
 
-## Tecnologias e Stack
+```bash
+npm ci
+npx --no-install tauri dev
+```
 
-- **Frontend e Roteamento:** React 18, React Router, Tailwind CSS
-- **Engine Desktop Nativa:** Tauri v2
-- **Persistência de Dados (Local):** SQLite (`@tauri-apps/plugin-sql`)
+Para conferir apenas a compilação da interface, rode `npm run build`. As operações com SQLite precisam da janela do Tauri.
 
----
+## Marca e distribuição
 
-## Pré-requisitos e Ambiente de Desenvolvimento
+| Tarefa | Arquivo |
+| --- | --- |
+| Trocar o nome exibido no cabeçalho | [src/config/brand.js](src/config/brand.js) |
+| Ajustar as cores da interface | [tailwind.config.js](tailwind.config.js) |
+| Gerar e baixar o instalador Windows | [docs/BUILD-WINDOWS.md](docs/BUILD-WINDOWS.md) |
+| Consultar rotas e comportamento | [docs/ROTAS.md](docs/ROTAS.md) |
+| Orientar manutenção e agentes de IA | [AGENTS.md](AGENTS.md) |
 
-Para rodar ou compilar o projeto localmente, certifique-se de ter instalado em sua máquina:
-- Node.js e npm
-- Rust
-- Dependências de sistema do GTK/WebKit (ex: `libwebkit2gtk-4.1-dev`, `pkg-config`)
+## Autoria e licenciamento
 
----
-
-## Como Executar o Projeto
-
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/Rafaelgmotion/app--tica-descktop.git](https://github.com/Rafaelgmotion/app--tica-descktop.git)
-   cd app--tica-descktop
+Projeto de [Rafael Garcia](https://github.com/rafael-garcia-dev). O repositório é público para consulta e portfólio. Para uso comercial, consulte a [licença proprietária](LICENSE).
